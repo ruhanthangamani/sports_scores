@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #A4123F;
+  --color-primary-dark: #890F34;
+  --color-secondary: #414042;
+}
+
+body {
+  font-family: 'Open Sans', 'Proxima Nova', sans-serif;
+  background-color: #F7F7F7;
+  color: #1F2937;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #A4123F;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #890F34;
+}
+
+/* Live pulse animation */
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.15); }
+}
+
+.live-dot {
+  animation: pulse-red 1.5s infinite ease-in-out;
+}

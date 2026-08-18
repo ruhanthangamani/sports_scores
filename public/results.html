@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morning Status Update - 18th August 2026</title>
+  <style>
+    /* RESET & BASE STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #F7F7F7;
+      color: #1F2937;
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* HEADER */
+    header {
+      background-color: #414042;
+      color: #FFFFFF;
+      border-bottom: 4px solid #A4123F;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .top-bar {
+      background-color: #A4123F;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header-main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #FFFFFF;
+    }
+    .brand-subtitle {
+      font-size: 10px;
+      font-weight: 700;
+      color: #FBBF24;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* HERO BANNER */
+    .hero-banner {
+      background-color: #414042;
+      color: #FFFFFF;
+      padding: 28px 24px;
+      border-radius: 16px;
+      border-left: 8px solid #A4123F;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 28px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background-color: #A4123F;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .hero-heading {
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .hero-desc {
+      font-size: 13px;
+      color: #D1D5DB;
+      max-width: 750px;
+    }
+
+    /* SECTION TITLE */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* CARD WRAPPERS & TABLES */
+    .card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      margin-bottom: 28px;
+    }
+
+    /* POINT SYSTEM TABLE */
+    table.points-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    table.points-table th {
+      background-color: #414042;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 12px;
+      text-align: left;
+    }
+    table.points-table th.center, table.points-table td.center {
+      text-align: center;
+    }
+    table.points-table td {
+      padding: 12px;
+      border-bottom: 1px solid #E5E7EB;
+      font-weight: 600;
+    }
+    table.points-table tr:last-child td {
+      border-bottom: none;
+    }
+    .pts-winner {
+      color: #A4123F;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .pts-runner {
+      color: #374151;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .pts-third {
+      color: #B45309;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    /* LEADERBOARD GRID (4 HOUSES) */
+    .leaderboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .house-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid #E5E7EB;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .house-card.an { border-color: #DC2626; }
+    .house-card.ch { border-color: #2563EB; }
+    .house-card.jy { border-color: #D97706; }
+    .house-card.su { border-color: #16A34A; }
+
+    .house-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .rank-badge {
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+    }
+    .rank-badge.an { background-color: #DC2626; }
+    .rank-badge.ch { background-color: #2563EB; }
+    .rank-badge.jy { background-color: #D97706; }
+    .rank-badge.su { background-color: #16A34A; }
+
+    .points-display {
+      font-size: 24px;
+      font-weight: 900;
+      color: #111827;
+    }
+    .points-unit {
+      font-size: 11px;
+      color: #6B7280;
+      font-weight: 700;
+    }
+
+    .house-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .house-title {
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #111827;
+    }
+
+    .medals-box {
+      background-color: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .medal-item {
+      padding: 6px 2px;
+      border-radius: 8px;
+    }
+    .medal-gold { background: #FEF3C7; color: #78350F; border: 1px solid #FDE68A; }
+    .medal-silver { background: #F3F4F6; color: #1F2937; border: 1px solid #E5E7EB; }
+    .medal-bronze { background: #FEF3C7; color: #78350F; border: 1px solid #FDE68A; }
+
+    /* GAMES PLAYED TODAY LIST */
+    .games-list {
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .game-row {
+      padding: 16px 20px;
+      border-bottom: 1px solid #E5E7EB;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .game-row:last-child {
+      border-bottom: none;
+    }
+    .game-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      background-color: #414042;
+      color: #FFFFFF;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .game-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .sport-tag {
+      background-color: #A4123F;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .category-tag {
+      background-color: #F3F4F6;
+      color: #374151;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #E5E7EB;
+    }
+    .game-teams {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .game-details {
+      font-size: 11px;
+      color: #059669;
+      font-weight: 700;
+    }
+
+    .winner-box {
+      text-align: right;
+    }
+    .winner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .winner-pill.an { background-color: #DC2626; }
+    .winner-pill.ch { background-color: #2563EB; }
+    .winner-pill.jy { background-color: #D97706; }
+    .winner-pill.su { background-color: #16A34A; }
+
+    .pts-badge {
+      background-color: rgba(0,0,0,0.25);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+    }
+    .runner-text {
+      font-size: 11px;
+      color: #4B5563;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #414042;
+      color: #D1D5DB;
+      font-size: 12px;
+      text-align: center;
+      padding: 20px;
+      border-top: 4px solid #A4123F;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="top-bar">
+      <span>INTER-HOUSE CHAMPIONSHIP — MORNING UPDATE (18TH AUGUST 2026)</span>
+      <span style="color: #FBBF24;">OFFICIAL RESULTS</span>
+    </div>
+    <div class="header-main">
+      <div>
+        <div class="brand-title">🏆 Sports Scores</div>
+        <div class="brand-subtitle">Inter-House Sports Championship 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+
+    <!-- 1. HERO BANNER -->
+    <div class="hero-banner">
+      <span class="hero-tag">Morning Status Update • 18th August 2026</span>
+      <h1 class="hero-heading">CHAMPIONSHIP RESULTS & STANDINGS</h1>
+      <p class="hero-desc">
+        Badminton, Table Tennis (TT), Carrom, and Chess matches for both Men and Women are officially completed. Below is the updated performance summary for each of the four houses.
+      </p>
+    </div>
+
+    <!-- 2. POINT SYSTEM TABLE (FROM UPLOADED IMAGE) -->
+    <div class="card">
+      <div class="section-header" style="border-bottom: 1px solid #E5E7EB; padding-bottom: 10px; margin-bottom: 10px;">
+        <div>
+          <h2 style="font-size: 16px; font-weight: 900; text-transform: uppercase;">Point System</h2>
+          <p style="font-size: 11px; color: #6B7280;">Official tournament points distribution rule</p>
+        </div>
+      </div>
+
+      <table class="points-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th class="center" style="color: #FBBF24;">Winners</th>
+            <th class="center" style="color: #D1D5DB;">Runners</th>
+            <th class="center" style="color: #F59E0B;">Third</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Games (Badminton, TT, Carroms, Chess, etc.)</td>
+            <td class="center pts-winner">10</td>
+            <td class="center pts-runner">5</td>
+            <td class="center" style="color: #9CA3AF;">—</td>
+          </tr>
+          <tr>
+            <td>Athletics and Power Lifting</td>
+            <td class="center pts-winner">6</td>
+            <td class="center pts-runner">4</td>
+            <td class="center pts-third">2</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. OVERALL LEADERBOARD (4 HOUSES) -->
+    <div class="section-header">
+      <h2 class="section-title">🏆 OVERALL HOUSE LEADERBOARD</h2>
+    </div>
+
+    <div class="leaderboard-grid">
+
+      <!-- ANANDHAMAYI -->
+      <div class="house-card an">
+        <div class="house-top">
+          <span class="rank-badge an">RANK #1</span>
+          <div class="points-display">40 <span class="points-unit">PTS</span></div>
+        </div>
+        <div class="house-name-row">
+          <span class="color-dot" style="background-color: #DC2626;"></span>
+          <span class="house-title">Anandhamayi</span>
+        </div>
+        <div class="medals-box">
+          <div class="medal-item medal-gold">🥇 4 Gold</div>
+          <div class="medal-item medal-silver">🥈 0 Silver</div>
+          <div class="medal-item medal-bronze">🥉 0 Bronze</div>
+        </div>
+      </div>
+
+      <!-- CHINMAYI -->
+      <div class="house-card ch">
+        <div class="house-top">
+          <span class="rank-badge ch">RANK #2</span>
+          <div class="points-display">35 <span class="points-unit">PTS</span></div>
+        </div>
+        <div class="house-name-row">
+          <span class="color-dot" style="background-color: #2563EB;"></span>
+          <span class="house-title">Chinmayi</span>
+        </div>
+        <div class="medals-box">
+          <div class="medal-item medal-gold">🥇 3 Gold</div>
+          <div class="medal-item medal-silver">🥈 1 Silver</div>
+          <div class="medal-item medal-bronze">🥉 0 Bronze</div>
+        </div>
+      </div>
+
+      <!-- JYOTHIRMAYI -->
+      <div class="house-card jy">
+        <div class="house-top">
+          <span class="rank-badge jy">RANK #2</span>
+          <div class="points-display">35 <span class="points-unit">PTS</span></div>
+        </div>
+        <div class="house-name-row">
+          <span class="color-dot" style="background-color: #D97706;"></span>
+          <span class="house-title">Jyothirmayi</span>
+        </div>
+        <div class="medals-box">
+          <div class="medal-item medal-gold">🥇 1 Gold</div>
+          <div class="medal-item medal-silver">🥈 5 Silver</div>
+          <div class="medal-item medal-bronze">🥉 0 Bronze</div>
+        </div>
+      </div>
+
+      <!-- SUDHAMAYI -->
+      <div class="house-card su">
+        <div class="house-top">
+          <span class="rank-badge su">RANK #4</span>
+          <div class="points-display">10 <span class="points-unit">PTS</span></div>
+        </div>
+        <div class="house-name-row">
+          <span class="color-dot" style="background-color: #16A34A;"></span>
+          <span class="house-title">Sudhamayi</span>
+        </div>
+        <div class="medals-box">
+          <div class="medal-item medal-gold">🥇 0 Gold</div>
+          <div class="medal-item medal-silver">🥈 2 Silver</div>
+          <div class="medal-item medal-bronze">🥉 0 Bronze</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. OFFICIALLY COMPLETED EVENTS & WINNERS -->
+    <div class="section-header">
+      <h2 class="section-title">📅 OFFICIALLY COMPLETED EVENTS & WINNERS</h2>
+    </div>
+
+    <div class="games-list">
+
+      <!-- BADMINTON MEN -->
+      <div class="game-row">
+        <div class="game-info">
+          <div class="icon-box">🏸</div>
+          <div>
+            <div class="game-meta">
+              <span class="sport-tag">Badminton</span>
+              <span class="category-tag">Men</span>
+            </div>
+            <div class="game-teams">Winner: Anandhamayi vs Runner-up: Jyothirmayi</div>
+            <div class="game-details">✓ OFFICIALLY COMPLETED</div>
+          </div>
+        </div>
+        <div class="winner-box">
+          <div class="winner-pill an">
+            <span>🥇 Winner: Anandhamayi</span>
+            <span class="pts-badge">+10 PTS</span>
+          </div>
+          <div class="runner-text">Runner-up: <strong>Jyothirmayi</strong> (+5 PTS)</div>
+        </div>
+      </div>
+
+      <!-- BADMINTON WOMEN -->
+      <div class="game-row">
+        <div class="game-info">
+          <div class="icon-box">🏸</div>
+          <div>
+            <div class="game-meta">
+              <span class="sport-tag">Badminton</span>
+              <span class="category-tag">Women</span>
+            </div>
+            <div class="game-teams">Winner: Chinmayi vs Runner-up: Jyothirmayi</div>
+            <div class="game-details">✓ OFFICIALLY COMPLETED</div>
+          </div>
+        </div>
+        <div class="winner-box">
+          <div class="winner-pill ch">
+            <span>🥇 Winner: Chinmayi</span>
+            <span class="pts-badge">+10 PTS</span>
+          </div>
+          <div class="runner-text">Runner-up: <strong>Jyothirmayi</strong> (+5 PTS)</div>
+        </div>
+      </div>
+
+      <!-- TT MEN -->
+      <div class="game-row">
+        <div class="game-info">
+          <div class="icon-box">🏓</div>
+          <div>
+            <div class="game-meta">
+              <span class="sport-tag">Table Tennis (TT)</span>
+              <span class="category-tag">Men</span>
+            </div>
+            <div class="game-teams">Winner: Anandhamayi vs Runner-up: Jyothirmayi</div>
+            <div class="game-details">✓ OFFICIALLY COMPLETED</div>
+          </div>
+        </div>
+        <div class="winner-box">
+          <div class="winner-pill an">
+            <span>🥇 Winner: Anandhamayi</span>
+            <span class="pts-badge">+10 PTS</span>
+          </div>
+          <div class="runner-text">Runner-up: <strong>Jyothirmayi</strong> (+5 PTS)</div>
+        </div>
+      </div>
+
+      <!-- TT WOMEN -->
+      <div class="game-row">
+        <div class="game-info">
+          <div class="icon-box">🏓</div>
+          <div>
+            <div class="game-meta">
+              <span class="sport-tag">Table Tennis (TT)</span>
+              <span class="category-tag">Women</span>
+            </div>
+            <div class="game-teams">Winner: Anandhamayi vs Runner-up: Sudhamayi</div>
+            <div class="game-details">✓ OFFICIALLY COMPLETED</div>
+          </div>
+        </div>
+        <div class="winner-box">
+          <div class="winner-pill an">
+            <span>🥇 Winner: Anandhamayi</span>
+            <span class="pts-badge">+10 PTS</span>
+          </div>
+          <div class="runner-text">Runner-up: <strong>Sudhamayi</strong> (+5 PTS)</div>
+        </div>
+      </div>
+
+      <!-- CARROMS MEN -->
+      <div class="game-row">
+        <div class="game-info">
+          <div class="icon-box">🎯</div>
+          <div>
+            <div class="game-meta">
+              <span class="sport-tag">Carroms</span>
+              <span class="category-tag">Men</span>
+            </div>
+            <div class="game-teams">Winner: Anandhamayi vs Runner-up: Chinmayi</div>
+            <div class="game-details">✓ OFFICIALLY COMPLETED</div>
+          </div>
+        </div>
+        <div class="winner-box">
+          <div class="winner-pill an">
+            <span>🥇 Winner: Anandhamayi</span>
+            <span class="pts-badge">+10 PTS</span>
+          </div>
+          <div class="runner-text">Runner-up: <strong>Chinmayi</strong> (+5 PTS)</div>
+        </div>
+      </div>
+
+      <!-- CARROMS WOMEN -->
+      <div class="game-row">
+        <div class="game-info">
+          <div class="icon-box">🎯</div>
+          <div>
+            <div class="game-meta">
+              <span class="sport-tag">Carroms</span>
+              <span class="category-tag">Women</span>
+            </div>
+            <div class="game-teams">Winner: Jyothirmayi vs Runner-up: Sudhamayi</div>
+            <div class="game-details">✓ OFFICIALLY COMPLETED</div>
+          </div>
+        </div>
+        <div class="winner-box">
+          <div class="winner-pill jy">
+            <span>🥇 Winner: Jyothirmayi</span>
+            <span class="pts-badge">+10 PTS</span>
+          </div>
+          <div class="runner-text">Runner-up: <strong>Sudhamayi</strong> (+5 PTS)</div>
+        </div>
+      </div>
+
+      <!-- CHESS MEN -->
+      <div class="game-row">
+        <div class="game-info">
+          <div class="icon-box">♟️</div>
+          <div>
+            <div class="game-meta">
+              <span class="sport-tag">Chess</span>
+              <span class="category-tag">Men</span>
+            </div>
+            <div class="game-teams">Winner: Chinmayi vs Runner-up: Jyothirmayi</div>
+            <div class="game-details">✓ OFFICIALLY COMPLETED</div>
+          </div>
+        </div>
+        <div class="winner-box">
+          <div class="winner-pill ch">
+            <span>🥇 Winner: Chinmayi</span>
+            <span class="pts-badge">+10 PTS</span>
+          </div>
+          <div class="runner-text">Runner-up: <strong>Jyothirmayi</strong> (+5 PTS)</div>
+        </div>
+      </div>
+
+      <!-- CHESS WOMEN -->
+      <div class="game-row">
+        <div class="game-info">
+          <div class="icon-box">♟️</div>
+          <div>
+            <div class="game-meta">
+              <span class="sport-tag">Chess</span>
+              <span class="category-tag">Women</span>
+            </div>
+            <div class="game-teams">Winner: Chinmayi vs Runner-up: Jyothirmayi</div>
+            <div class="game-details">✓ OFFICIALLY COMPLETED</div>
+          </div>
+        </div>
+        <div class="winner-box">
+          <div class="winner-pill ch">
+            <span>🥇 Winner: Chinmayi</span>
+            <span class="pts-badge">+10 PTS</span>
+          </div>
+          <div class="runner-text">Runner-up: <strong>Jyothirmayi</strong> (+5 PTS)</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>Sports Scores — Inter-House Sports Championship 2026</strong>
+  </footer>
+
+</body>
+</html>
